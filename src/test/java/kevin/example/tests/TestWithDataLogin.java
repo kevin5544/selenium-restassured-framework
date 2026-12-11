@@ -14,7 +14,7 @@ public class TestWithDataLogin extends BaseTest {
     public void loginExitoso() {
         InventoryPage inventory = openLogin()
                 .loginComo(ConfigReader.get("user.standard"), ConfigReader.get("password"));
-        Assert.assertEquals(inventory.getTitle(), "Products");
+        Assert.assertEquals(inventory.getTitle(), "Productos");
         Assert.assertTrue(inventory.getUrl().contains("inventory.html"));
     }
 
