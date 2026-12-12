@@ -29,8 +29,8 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
+        System.out.println("Fallo: " + nameOf(result) + " -> " + result.getThrowable().getMessage());
         if(DriverFactory.hasDriver()){
-            System.out.println("Fallo: " + nameOf(result) + " -> " + result.getThrowable().getMessage());
             takeScreenshot(nameOf(result));
         }
 
