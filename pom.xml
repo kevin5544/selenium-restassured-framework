@@ -15,6 +15,7 @@
         <suiteXml>testng.xml</suiteXml>
         <aspectj.version>1.9.27</aspectj.version>
         <allure.version>2.35.6</allure.version>
+        <cucumber.version>8.1.0</cucumber.version>
     </properties>
 
     <dependencies>
@@ -61,6 +62,27 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>7.12.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Cucumber: escenarios en Gherkin (.feature) conectados a steps en Java -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Une Cucumber con TestNG: cada escenario corre como un test de TestNG -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Cucumber 8 la necesita (junto con jackson-databind) para escribir sus reportes -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jdk8</artifactId>
+            <version>2.23.0</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
