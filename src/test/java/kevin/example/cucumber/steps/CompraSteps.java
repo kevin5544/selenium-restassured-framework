@@ -12,49 +12,49 @@ import java.util.List;
 
 public class CompraSteps {
 
-    private List<String> productosAgregados;
+    private List<String> productsAdded;
 
     @Cuando("agrego al carrito los productos:")
-    public void agregarProductos(List<String> productos) {
+    public void addToCart(List<String> productos) {
         InventoryPage inventory = new InventoryPage();
         for (String producto : productos) {
             inventory.addToCart(producto);
         }
-        productosAgregados = productos;
+        productsAdded = productos;
     }
 
     @Entonces("el contador del carrito muestra {int}")
-    public void contadorCarrito(int esperado) {
-        Assert.assertEquals(new InventoryPage().getCountInCart(), esperado);
+    public void verifyCountInCart(int countExpected) {
+        Assert.assertEquals(new InventoryPage().getCountInCart(), countExpected);
     }
 
     @Cuando("voy al carrito")
-    public void irAlCarrito() {
+    public void goToCart() {
         new InventoryPage().goToCart();
     }
 
     @Entonces("veo los productos que agregué")
-    public void veoProductosAgregados() {
-        Assert.assertEquals(new CartPage().getProducts(), productosAgregados);
+    public void verifyProducts() {
+        Assert.assertEquals(new CartPage().getProducts(), productsAdded);
     }
 
     @Cuando("completo mis datos con nombre {string}, apellido {string} y código postal {string}")
-    public void completarDatos(String nombre, String apellido, String codigoPostal) {
-        new CartPage().goToCheckout().fillInfo(nombre, apellido, codigoPostal);
+    public void fillInfo(String name, String lastName, String codigoPostal) {
+        new CartPage().goToCheckout().fillInfo(name, lastName, codigoPostal);
     }
 
     @Entonces("el total es {string}")
-    public void validarTotal(String total) {
-        Assert.assertEquals(new CheckoutOverviewPage().getTotal(), total);
+    public void verifyTotal(String totalExpected) {
+        Assert.assertEquals(new CheckoutOverviewPage().getTotal(), totalExpected);
     }
 
     @Cuando("finalizo la compra")
-    public void finalizarCompra() {
+    public void finishCheckoutPayment() {
         new CheckoutOverviewPage().finishCheckoutPayment();
     }
 
     @Entonces("veo el mensaje {string}")
-    public void veoMensajeFinal(String mensaje) {
-        Assert.assertEquals(new CheckoutCompletePage().getTextCheckoutPaymentFinished(), mensaje);
+    public void verifyTextCheckoutPaymentFinished(String messageExpected) {
+        Assert.assertEquals(new CheckoutCompletePage().getTextCheckoutPaymentFinished(), messageExpected);
     }
 }

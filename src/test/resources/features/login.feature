@@ -1,6 +1,4 @@
-#language es
-  @ui @regression
-  # language: es
+# language: es
 @ui @regression
 Característica: Inicio de sesión en Sauce Demo
   Como cliente de la tienda
