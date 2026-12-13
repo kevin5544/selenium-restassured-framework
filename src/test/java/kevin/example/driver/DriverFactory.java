@@ -9,7 +9,12 @@ import org.openqa.selenium.edge.EdgeOptions;
 
 import java.time.Duration;
 import java.util.HashMap;
-import java.util.Locale;
+import org.openqa.selenium.MutableCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.util.Map;
 
 public final class DriverFactory {
@@ -19,11 +24,13 @@ public final class DriverFactory {
     public static void initDriver(){
         String browser = ConfigReader.get("browser").toLowerCase();
         boolean headless = ConfigReader.getBoolean("headless");
-        WebDriver nuevo = switch (browser) {
-            case "chrome" -> new ChromeDriver(chromeOptions(headless));
-            case "edge" -> new EdgeDriver(edgeOptions(headless));
-            default -> throw new IllegalArgumentException("navegador no soportado: " + browser);
-        };
+        String gridUrl = ConfigReader.get("gridUrl");
+        //        WebDriver nuevo = switch (browser) {
+        //case "chrome" -> new ChromeDriver(chromeOptions(headless));
+        //case "edge" -> new EdgeDriver(edgeOptions(headless));
+        //default -> throw new IllegalArgumentException("navegador no soportado: " + browser);
+        //};
+        WebDriver nuevo = gridUrl.isBlank() ? localDriver(browser, headless) : remoteDriver(browser, headless, gridUrl);
         nuevo.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getInt("pageLoadTimeout")));
         driver.set(nuevo);
     }
@@ -42,6 +49,25 @@ public final class DriverFactory {
             driver.get().quit();
             driver.remove();
             }
+    }
+    private static WebDriver localDriver(String browser, boolean headless){
+        return switch (browser){
+            case "chrome" -> new ChromeDriver(chromeOptions(headless));
+            case "edge" -> new EdgeDriver(edgeOptions(headless));
+            default -> throw new IllegalArgumentException("navegador no soportado: "+ browser);
+        };
+    }
+    private static WebDriver remoteDriver(String browser, boolean headless, String gridUrl){
+        MutableCapabilities options = switch (browser){
+            case "chrome" -> chromeOptions(headless);
+            case "edge" -> edgeOptions(headless);
+            default -> throw new IllegalArgumentException("navegador no soportado: " + browser);
+        };
+        try{
+            return new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
+        }catch (MalformedURLException e){
+            throw new IllegalArgumentException("gridUrl invalida: "+ gridUrl,e);
+        }
     }
     private static ChromeOptions chromeOptions(boolean headless){
         ChromeOptions options = new ChromeOptions();

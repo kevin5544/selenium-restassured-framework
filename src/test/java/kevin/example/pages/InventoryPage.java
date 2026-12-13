@@ -9,7 +9,6 @@ public class InventoryPage extends BasePage {
     private final By iconCart = By.cssSelector("[data-test='shopping-cart-link']");    // ✅
     private final By countCart = By.cssSelector("[data-test='shopping-cart-badge']");
 
-    @Step("Agregar al carrito: {producto}")
     private By botonAgregar(String producto){
         return By.xpath("//div[@data-test='inventory-item-name' and text()='"
                 + producto + "']" + "/ancestor::div[@data-test='inventory-item']//button");
